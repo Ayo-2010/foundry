@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundry — Design Token Studio</title>
+<meta name="description" content="A live design-system studio for colour scales, type ramps, spacing, radius, shadows and WCAG contrast checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">F.</span>
+      <div>
+        <strong>Foundry</strong>
+        <small>Design token studio</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="reset" class="ghost" type="button">Reset</button>
+      <button id="save" class="ghost" type="button">Save preset</button>
+      <button id="copy-css" class="primary" type="button">Copy CSS</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <div class="control-head">
+        <span>Foundations</span>
+        <span id="preset-name">Studio</span>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Brand colour <output id="brand-hex">#D96C45</output></label>
+        <div class="color-row">
+          <input type="color" id="brand" value="#d96c45" aria-label="Brand colour">
+          <div class="swatches" id="brand-swatches"></div>
+        </div>
+        <label class="control-label">Accent colour <output id="accent-hex">#2F6B5E</output></label>
+        <div class="color-row">
+          <input type="color" id="accent" value="#2f6b5e" aria-label="Accent colour">
+          <div class="swatches" id="accent-swatches"></div>
+        </div>
+        <label class="control-label">Palette rule
+          <select id="harmony">
+            <option value="analogous">Analogous</option>
+            <option value="complementary">Complementary</option>
+            <option value="triadic">Triadic</option>
+            <option value="monochrome">Monochrome</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Typeface
+          <select id="typeface">
+            <option value="archivo">Archivo / grotesk</option>
+            <option value="georgia">Georgia / editorial</option>
+            <option value="mono">IBM Plex Mono / technical</option>
+          </select>
+        </label>
+        <label class="control-label">Base size <output id="base-output">16px</output>
+          <input type="range" id="base-size" min="13" max="21" value="16">
+        </label>
+        <label class="control-label">Type ratio
+          <select id="ratio">
+            <option value="1.2">1.200 — minor third</option>
+            <option value="1.25">1.250 — major third</option>
+            <option value="1.333" selected>1.333 — perfect fourth</option>
+            <option value="1.5">1.500 — perfect fifth</option>
+          </select>
+        </label>
+        <label class="control-label">Scale steps <output id="steps-output">6</output>
+          <input type="range" id="steps" min="4" max="8" value="6">
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Spacing base <output id="space-output">8px</output>
+          <input type="range" id="space-base" min="4" max="12" value="8">
+        </label>
+        <label class="control-label">Corner radius <output id="radius-output">10px</output>
+          <input type="range" id="radius" min="0" max="28" value="10">
+        </label>
+        <label class="control-label">Shadow
+          <select id="shadow">
+            <option value="hairline">Hairline</option>
+            <option value="soft" selected>Soft lift</option>
+            <option value="hard">Hard offset</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Preview theme</label>
+        <div class="segmented" id="theme-toggle">
+          <button class="active" data-theme="light" type="button">Light</button>
+          <button data-theme="dark" type="button">Dark</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-bar">
+        <span>Live specimen</span>
+        <span id="stage-meta">Desktop · 1280 px</span>
+      </div>
+      <div class="preview-frame">
+        <div class="preview" id="preview">
+          <header class="preview-nav">
+            <span class="preview-logo" id="preview-logo">Foundry</span>
+            <nav><span>Product</span><span>Method</span><span>Journal</span></nav>
+            <span class="preview-nav-cta" id="preview-nav-cta">Start a project</span>
+          </header>
+          <section class="preview-hero">
+            <div class="preview-kicker" id="preview-kicker">Design system  /  v1.4</div>
+            <h1 id="preview-title">Build with a system, not a guess.</h1>
+            <p id="preview-copy">Foundry turns a handful of decisions into a coherent language. Colour, type, spacing and motion stay in conversation, so every screen feels like it belongs.</p>
+            <div class="preview-actions">
+              <span class="preview-button" id="preview-button">Explore tokens</span>
+              <span class="preview-link" id="preview-link">Read the notes →</span>
+            </div>
+            <div class="preview-metrics">
+              <div><strong>42</strong><span>tokens</span></div>
+              <div><strong>09</strong><span>components</span></div>
+              <div><strong>100%</strong><span>portable</span></div>
+            </div>
+          </section>
+          <section class="preview-grid">
+            <article class="preview-card">
+              <span class="card-number">01</span>
+              <h2>One source of truth.</h2>
+              <p>Every decision lives in a token, not a screenshot. Change the foundation and the whole surface follows.</p>
+              <span class="preview-chip">Variables</span>
+            </article>
+            <article class="preview-card accent-card">
+              <span class="card-number">02</span>
+              <h2>Contrast is a feature.</h2>
+              <p>The studio checks the important pairings as you work, so accessibility is part of the material.</p>
+              <div class="mini-meter"><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="preview-card type-card">
+              <span class="card-number">03</span>
+              <div class="type-sample" id="type-sample">Aa</div>
+              <p id="type-caption">A measured ramp from 16px to 50px.</p>
+            </article>
+          </section>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <span><i class="live"></i>Changes apply instantly</span>
+        <span>Click a swatch to copy its hex</span>
+      </div>
+    </section>
+
+    <aside class="inspector">
+      <div class="control-head">
+        <span>Token sheet</span>
+        <span class="live-badge">Live</span>
+      </div>
+      <div class="contrast-panel">
+        <span class="micro">Contrast check</span>
+        <div class="contrast-row">
+          <div class="contrast-sample" id="contrast-sample">Aa</div>
+          <div>
+            <strong id="contrast-ratio">4.91 : 1</strong>
+            <span>Body on surface</span>
+            <div class="badges"><i id="aa-badge">AA</i><i id="aaa-badge">AAA</i></div>
+          </div>
+        </div>
+        <div class="contrast-row second">
+          <div class="contrast-sample brand-sample" id="brand-sample">Aa</div>
+          <div>
+            <strong id="brand-ratio">4.24 : 1</strong>
+            <span>Ink on brand</span>
+            <div class="badges"><i id="brand-aa">AA</i><i id="brand-aaa">AAA</i></div>
+          </div>
+        </div>
+      </div>
+      <div class="token-section">
+        <div class="token-title"><span>Colour</span><span id="color-count">18</span></div>
+        <div class="token-list" id="color-tokens"></div>
+      </div>
+      <div class="token-section">
+        <div class="token-title"><span>Type</span><span>scale</span></div>
+        <div class="token-list" id="type-tokens"></div>
+      </div>
+      <div class="token-section">
+        <div class="token-title"><span>Space</span><span>steps</span></div>
+        <div class="space-list" id="space-tokens"></div>
+      </div>
+      <div class="inspector-actions">
+        <button id="copy-json" class="ghost" type="button">Copy JSON</button>
+        <button id="download" class="ghost" type="button">Download</button>
+      </div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
