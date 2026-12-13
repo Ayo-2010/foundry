@@ -4,6 +4,14 @@ A live design-token studio for colour scales, type ramps, spacing, radius, shado
 
 **Live demo:** https://ayo-2010.github.io/foundry/
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Generate a nine-step brand scale and five-step accent scale from two colours
